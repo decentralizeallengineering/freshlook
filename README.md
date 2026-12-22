@@ -1,10 +1,12 @@
-![Largest functions of an 8,733 line repository, 40 places that may do one job twice](docs/result.png)
+![freshlook](docs/banner.webp)
 
 # freshlook
 
 **A fresh pair of eyes on your repository.** First the plain numbers, then an audit by a clean agent that sees only the code and your intent, never the team's opinions.
 
-[![tests](https://github.com/decentralizeallengineering/freshlook/actions/workflows/tests.yml/badge.svg)](https://github.com/decentralizeallengineering/freshlook/actions) [![release](https://img.shields.io/github/v/release/decentralizeallengineering/freshlook?color=1C2A4C)](https://github.com/decentralizeallengineering/freshlook/releases) [![python](https://img.shields.io/badge/python-3.9%2B-1C2A4C)](https://github.com/decentralizeallengineering/freshlook#readme) [![license](https://img.shields.io/badge/license-Apache--2.0-1C2A4C)](LICENSE)
+[![tests](https://img.shields.io/github/actions/workflow/status/decentralizeallengineering/freshlook/tests.yml?label=tests&labelColor=000000)](https://github.com/decentralizeallengineering/freshlook/actions) [![release](https://img.shields.io/github/v/release/decentralizeallengineering/freshlook?color=f0dfae&labelColor=000000)](https://github.com/decentralizeallengineering/freshlook/releases) [![python](https://img.shields.io/badge/python-3.9%2B-f0dfae?labelColor=000000)](https://github.com/decentralizeallengineering/freshlook#readme) [![license](https://img.shields.io/badge/license-Apache--2.0-f0dfae?labelColor=000000)](LICENSE)
+
+![Largest functions of an 8,733 line repository, 40 places that may do one job twice](docs/result.png)
 
 ## How it works
 
