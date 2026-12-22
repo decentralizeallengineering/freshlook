@@ -1,19 +1,17 @@
+![Largest functions of an 8,733 line repository, 40 places that may do one job twice](docs/result.png)
+
 # freshlook
 
-[![tests](https://github.com/decentralizeallengineering/freshlook/actions/workflows/tests.yml/badge.svg)](https://github.com/decentralizeallengineering/freshlook/actions/workflows/tests.yml) ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
+**A fresh pair of eyes on your repository.** First the plain numbers, then an audit by a clean agent that sees only the code and your intent, never the team's opinions.
 
-Escalation to a fresh, independent auditor: a completely independent look at a project, with the emphasis on stopping complexity from growing.
+[![tests](https://github.com/decentralizeallengineering/freshlook/actions/workflows/tests.yml/badge.svg)](https://github.com/decentralizeallengineering/freshlook/actions) [![release](https://img.shields.io/github/v/release/decentralizeallengineering/freshlook?color=1C2A4C)](https://github.com/decentralizeallengineering/freshlook/releases) [![python](https://img.shields.io/badge/python-3.9%2B-1C2A4C)](https://github.com/decentralizeallengineering/freshlook#readme) [![license](https://img.shields.io/badge/license-Apache--2.0-1C2A4C)](LICENSE)
 
-Why: a team that has worked on code for weeks stops seeing its own sprawl. `freshlook` first computes mechanical metrics (no tokens), then runs a headless
+## How it works
+
+A team that has worked on code for weeks stops seeing its own sprawl. `freshlook` first computes mechanical metrics (no tokens), then runs a headless
 `claude -p` audit that sees only the code and a short intent statement. It gets no prior conclusions, no team memory, no instruction files (`CLAUDE.md` and similar
 are stripped from the copy) and no hooks (a fresh empty config directory, `--restricted` so no settings files are loaded). Its only tools are Read, Grep and Glob,
 confined to a read-only copy of the committed tree; there is no shell.
-
-## Also here
-
-| folder | what it does |
-|---|---|
-| [`breakthroughs`](breakthroughs) | The opposite of an audit: several cheap agents brainstorm, one stronger agent scores which ideas would work. |
 
 ## Install
 
@@ -50,6 +48,12 @@ token similarity), Python dead-file candidates from the import graph, the larges
 The audit prompt is `prompts/audit.md`; it asks for the purpose in 5 lines, the top 10 sources of complexity, what to delete or merge ranked by lines saved per risk,
 what the intent asks for that the code does not do, and what a new maintainer would trip on first. `run` audits the committed tree (`git archive HEAD`) or a plain copy,
 without symlinks. Exit codes: 2 usage error, 3 audit failed (including the turn or budget limit), 4 an independence check failed, 130 interrupted.
+
+## Also here
+
+| folder | what it does |
+|---|---|
+| [`breakthroughs`](breakthroughs) | The opposite of an audit: several cheap agents brainstorm, one stronger agent scores which ideas would work. |
 
 ## What has been verified, and what has not
 
