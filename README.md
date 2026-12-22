@@ -1,12 +1,12 @@
-![freshlook](docs/banner.webp)
+![freshlook](docs/banner.gif)
 
 # freshlook
 
-**A fresh pair of eyes on your repository.** First the plain numbers, then an audit by a clean agent that sees only the code and your intent, never the team's opinions.
+Audits a repository: first metrics, then a headless `claude` run that sees only the code and a short statement of intent.
 
-[![tests](https://img.shields.io/github/actions/workflow/status/decentralizeallengineering/freshlook/tests.yml?label=tests&labelColor=000000)](https://github.com/decentralizeallengineering/freshlook/actions) [![release](https://img.shields.io/github/v/release/decentralizeallengineering/freshlook?color=f0dfae&labelColor=000000)](https://github.com/decentralizeallengineering/freshlook/releases) [![python](https://img.shields.io/badge/python-3.9%2B-f0dfae?labelColor=000000)](https://github.com/decentralizeallengineering/freshlook#readme) [![license](https://img.shields.io/badge/license-Apache--2.0-f0dfae?labelColor=000000)](LICENSE)
+The number in the picture: `freshlook metrics` on officeops: 8,733 lines, 40 groups of similar names that may do the same job.
 
-![Largest functions of an 8,733 line repository, 40 places that may do one job twice](docs/result.png)
+Python 3.9+. Apache-2.0.
 
 ## How it works
 
