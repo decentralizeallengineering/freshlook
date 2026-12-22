@@ -10,7 +10,7 @@ A single careful agent tends to propose safe, similar ideas. Several cheap agent
 
 Requires Python 3.9+ and the `claude` command line tool. No other dependencies.
 
-    git clone <this repo> && cd breakthroughs
+    git clone <this repo> && cd freshlook/breakthroughs
     ln -s "$PWD/bin/breakthroughs" ~/.local/bin/breakthroughs
 
 Set `BREAKTHROUGHS_PROMPTS` to use another prompts directory (default: `prompts/` next to `bin/`).

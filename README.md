@@ -9,6 +9,12 @@ Why: a team that has worked on code for weeks stops seeing its own sprawl. `fres
 are stripped from the copy) and no hooks (a fresh empty config directory, `--restricted` so no settings files are loaded). Its only tools are Read, Grep and Glob,
 confined to a read-only copy of the committed tree; there is no shell.
 
+## Also here
+
+| folder | what it does |
+|---|---|
+| [`breakthroughs`](breakthroughs) | The opposite of an audit: several cheap agents brainstorm, one stronger agent scores which ideas would work. |
+
 ## Install
 
     git clone https://github.com/decentralizeallengineering/freshlook && mkdir -p ~/.local/bin && ln -s "$PWD/freshlook/bin/freshlook" ~/.local/bin/freshlook
