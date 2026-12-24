@@ -15,7 +15,7 @@ Python 3.9+. Apache-2.0.
 ```console
 $ git clone https://github.com/decentralizeallengineering/freshlook
 $ git clone https://github.com/decentralizeallengineering/officeops && git -C officeops checkout -q 6020266
-$ python3 freshlook/bin/freshlook metrics officeops | grep -A3 Possible
+$ python3 freshlook/bin/freshlook metrics officeops --out officeops-metrics | grep -A3 Possible
 ## Possible duplicate mechanisms (50 clusters)
 - call (docxops/src/docxops/__init__.py:21), call (xlsxops/xlsxops/__init__.py:22), _call (xlsxops/xlsxops/formula.py:1864)
 - _core (docxops/src/docxops/_core.py), _core (pdfops/src/pdfops/_core.py), _core (xlsxops/xlsxops/_core.py)
