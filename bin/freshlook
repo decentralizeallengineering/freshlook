@@ -598,7 +598,7 @@ def cmd_metrics(args):
 def report_footer(m):
     h = m["history"]
     keys = {"loc_code": m["loc_code"], "loc_tests": m["loc_tests"], "test_to_code_ratio": m["test_to_code_ratio"],
-            "duplicate_clusters": len(m["duplicates"]["clusters"]), "dead_python_candidates": len(m["dead_python_candidates"]),
+            "duplicate_clusters": m["duplicates"]["cluster_count"], "dead_python_candidates": len(m["dead_python_candidates"]),
             "largest_function_lines": m["largest_functions"][0]["lines"] if m["largest_functions"] else 0,
             "avg_added_per_week_second_half": h.get("avg_added_per_week_second_half", 0), "files": m["files"]}
     return "<!-- freshlook-metrics: %s -->" % json.dumps(keys, sort_keys=True)
