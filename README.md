@@ -4,9 +4,23 @@
 
 Audits a repository: first metrics, then a headless `claude` run that sees only the code and a short statement of intent.
 
-The number in the picture: `freshlook metrics` on officeops: 8,733 lines, 40 groups of similar names that may do the same job.
+The number in the picture: the example below: 8,733 lines of code, 50 groups of similar names that may do the same job.
 
 Python 3.9+. Apache-2.0.
+
+## Try it
+
+`metrics` needs only Python and `git`. No model runs.
+
+```console
+$ git clone https://github.com/decentralizeallengineering/freshlook
+$ git clone https://github.com/decentralizeallengineering/officeops && git -C officeops checkout -q 6020266
+$ python3 freshlook/bin/freshlook metrics officeops | grep -A3 Possible
+## Possible duplicate mechanisms (50 clusters)
+- call (docxops/src/docxops/__init__.py:21), call (xlsxops/xlsxops/__init__.py:22), _call (xlsxops/xlsxops/formula.py:1864)
+- _core (docxops/src/docxops/_core.py), _core (pdfops/src/pdfops/_core.py), _core (xlsxops/xlsxops/_core.py)
+- _jsonable (docxops/src/docxops/_core.py:43), _jsonable (pdfops/src/pdfops/_core.py:49), jsonable (xlsxops/xlsxops/_core.py:51)
+```
 
 ## How it works
 
@@ -35,7 +49,7 @@ in the checkout (or set `FRESHLOOK_PROMPT` to another prompt file). No other dep
 - Guards: `--max-turns N` (default 100), `--budget USD` (default 5, the CLI's own list-price estimate), `--timeout SECONDS` (default 1800). 0 turns or 0 budget means no limit.
   The report header records the model the CLI used, turns, wall time, tokens and that estimate.
 
-## Example
+## Commands
 
 ```
 freshlook metrics ./myrepo                                  # writes ./freshlook/metrics.json and metrics.md
