@@ -70,6 +70,19 @@ class T(unittest.TestCase):
         self.assertIn(["render_page", "show_table"], names)
         self.assertEqual(len(names), 2)
 
+    def test_package_markers_are_not_duplicates(self):
+        with tempfile.TemporaryDirectory() as d:
+            for pkg in ("alpha", "beta", "gamma"):
+                write(d, pkg + "/__init__.py", '"""Package marker."""\n')
+                write(d, pkg + "/__main__.py", "print(1)\n")
+            self.assertEqual(FL.find_duplicates(FL.collect_items(d, FL.list_files(d)))["cluster_count"], 0)
+
+    def test_cluster_count_is_not_the_length_of_the_shortened_list(self):
+        words = ["w" + chr(97 + n // 26) + chr(97 + n % 26) for n in range(45)]
+        items = [{"kind": "function", "name": w, "file": "%s.py:%d" % (w, k), "doc": ""} for w in words for k in (1, 2)]
+        found = FL.find_duplicates(items)
+        self.assertEqual((found["cluster_count"], len(found["clusters"])), (45, 40))
+
     def test_mechanism_scan_catches_what_name_clustering_misses(self):
         # the self-audit ranked deleting this scan first; it is kept because it is the only signal for scattered deploy scripts
         items = [{"kind": "file", "name": n, "file": f, "doc": ""} for n, f in

@@ -182,7 +182,8 @@ def collect_items(repo, files):
                 doc = ast.get_docstring(tree) or ""
             except SyntaxError:
                 tree = None
-        items.append({"kind": "file", "name": stem, "file": rel, "doc": doc})
+        if not stem.startswith("__"):  # every package has an __init__; the shared name says nothing
+            items.append({"kind": "file", "name": stem, "file": rel, "doc": doc})
         if tree:
             for node in ast.walk(tree):
                 if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
@@ -243,7 +244,7 @@ def find_duplicates(items, name_thr=0.6, doc_thr=0.5, max_items=4000):
         hits = [(i["name"], i["file"]) for i in items if word in split_name(i["name"]) or word in i["name"].lower()]
         if len({h[1].split(":")[0] for h in hits}) >= 3:
             mech.append({"mechanism": word, "count": len(hits), "where": [h[1] for h in hits][:12]})
-    return {"clusters": clusters[:40], "mechanisms": mech}
+    return {"cluster_count": len(clusters), "clusters": clusters[:40], "mechanisms": mech}
 
 
 def py_module_names(rel):
@@ -387,7 +388,7 @@ def render_summary(m, limit=8):
         for wk, v in list(h["weeks"].items())[-limit:]:
             L.append("  - %s: +%d -%d in %d commits" % (wk, v["added"], v["deleted"], v["commits"]))
     d = m["duplicates"]
-    L += ["", "## Possible duplicate mechanisms (%d clusters)" % len(d["clusters"])]
+    L += ["", "## Possible duplicate mechanisms (%d clusters)" % d["cluster_count"]]
     for c in d["clusters"][:limit]:
         L.append("- " + ", ".join("%s (%s)" % (x["name"], x["where"]) for x in c["members"][:6]))
     for mech in d["mechanisms"][:limit]:
