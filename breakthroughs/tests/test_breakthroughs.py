@@ -3,6 +3,8 @@ import importlib.util
 import io
 import json
 import os
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -47,6 +49,14 @@ class Tests(unittest.TestCase):
                 with open(os.path.join(tmp, "o", "ideas.jsonl")) as fh:
                     ideas = [json.loads(x) for x in fh]
         return code, out.getvalue(), files, ideas
+
+    def test_prompts_are_found_through_a_link(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            link = os.path.join(tmp, "breakthroughs")
+            os.symlink(SCRIPT, link)
+            r = subprocess.run([sys.executable, link, "run", tmp, "--goal", "x", "--dry-run", "--out", os.path.join(tmp, "out")],
+                               capture_output=True, text=True, timeout=30, check=False)
+            self.assertEqual(r.returncode, 0, r.stderr)
 
     def test_clamping(self):
         self.assertEqual(bt.clamp_workers(2), 3)

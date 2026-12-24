@@ -29,7 +29,7 @@ def prompts_dir():
     env = os.environ.get("BREAKTHROUGHS_PROMPTS")
     if env:
         return env
-    here = os.path.dirname(os.path.abspath(__file__))
+    here = os.path.dirname(os.path.realpath(__file__))
     return os.path.join(os.path.dirname(here), "prompts")
 
 
